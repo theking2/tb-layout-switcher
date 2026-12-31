@@ -15,6 +15,11 @@ Automatically switches the Thunderbird mail layout between:
   - focus changed
   - periodic width check
 
+## Install
+
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for installing on a workstation and
+rolling out to many workstations with enterprise policies.
+
 ## Load for local testing
 
 1. Open Thunderbird.
