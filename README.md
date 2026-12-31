@@ -39,6 +39,14 @@ The poll interval is still set in code via `CHECK_PERIOD_MINUTES` in
 `background.js`.
 
 
+## Build
+
+Run `./build.sh` to create `dist/auto-layout-switcher-<version>.xpi`, ready to
+upload to [addons.thunderbird.net](https://addons.thunderbird.net) or install
+via **Add-ons Manager → Install Add-on From File…**.
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes.
+
 ## Repo
 
 You can find the repo on [github](https://github.com/theking2/tb-layout-switcher)

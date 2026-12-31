@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Auto Layout Switcher",
-  "description": "Automatically switches between classic and wide mail layout based on Thunderbird window width.",
-  "version": "0.1.0",
+  "description": "Automatically switches the mail layout (classic, wide or vertical) based on Thunderbird window width, with a configurable breakpoint.",
+  "version": "0.2.0",
   "author": "tb-layout-switcher",
+  "homepage_url": "https://github.com/theking2/tb-layout-switcher",
   "browser_specific_settings": {
     "gecko": {
       "id": "auto-layout-switcher@go321.eu",
