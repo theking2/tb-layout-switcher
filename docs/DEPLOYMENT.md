@@ -93,11 +93,33 @@ for the exact options supported by your Thunderbird version.
 
 ## 3. Updates
 
-- **Installed from ATN:** Thunderbird updates the add-on automatically.
-- **Installed from a `.xpi` (manual or policy):** there is no automatic
-  update. For a new release, change `install_url` to the new `.xpi` (the file
-  name contains the version) and redeploy the policy. Thunderbird installs the
-  new version on next start.
+From version 0.2.1 on, Thunderbird updates the add-on automatically, with no
+user interaction:
+
+- **Installed from ATN:** ATN handles the updates.
+- **Installed from a GitHub `.xpi` (manual or policy):** the add-on's manifest
+  sets an `update_url` pointing to
+  [`updates.json`](https://raw.githubusercontent.com/theking2/tb-layout-switcher/main/updates.json)
+  in this repository. Thunderbird checks it in the background (about once a
+  day), downloads the new `.xpi`, checks its SHA-256 hash, and installs it.
+  A new version that asks for extra permissions still shows a prompt.
+
+Version 0.2.0 and earlier have no `update_url`, so those installs must be
+updated to 0.2.1 once by hand (or by changing the policy's `install_url`).
+After that, updates arrive on their own.
+
+To check for an update straight away: **Tools → Add-ons and Themes** → gear
+icon → **Check for Updates**.
+
+Automatic updates follow Thunderbird's own setting. If users or a policy have
+turned off add-on updates (gear icon → **Update Add-ons Automatically**), the
+check still runs but the update waits for the user to install it.
+
+### Pinning a version on managed workstations
+
+`install_url` in the policy is only used for the first install. Once installed,
+the add-on follows `updates.json`. To stay on a fixed version, host your own
+copy of `updates.json` and the `.xpi`, or turn off add-on updates via policy.
 
 ## 4. Settings
 
