@@ -7,7 +7,7 @@ Automatically switches the Thunderbird mail layout between:
 
 ## Current behavior
 
-- Breakpoint: `1400px`
+- Breakpoint: `1400px` (default, configurable)
 - Poll interval: `30s` (via alarms)
 - Trigger sources:
   - startup
@@ -24,14 +24,19 @@ Automatically switches the Thunderbird mail layout between:
 
 Then resize Thunderbird and the layout should switch automatically.
 
-## Customize
+## Settings
 
-In `background.js`, adjust:
+Open **Tools → Auto Layout Switcher: Settings…** (or the add-on's options in the
+Add-ons Manager) to change:
 
-- `DEFAULT_BREAKPOINT`
-- `DEFAULT_LAYOUT_WHEN_NARROW`
-- `DEFAULT_LAYOUT_WHEN_WIDE`
-- `CHECK_PERIOD_MINUTES`
+- the breakpoint width in pixels (default `1400`, allowed `200`–`10000`)
+- the layout used below the breakpoint (default `wide`)
+- the layout used at or above the breakpoint (default `vertical`)
+
+Changes are stored in `storage.local` and applied immediately.
+
+The poll interval is still set in code via `CHECK_PERIOD_MINUTES` in
+`background.js`.
 
 
 ## Repo
