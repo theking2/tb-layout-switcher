@@ -1,14 +1,20 @@
-const DEFAULT_BREAKPOINT = 1400;
-const DEFAULT_LAYOUT_WHEN_NARROW = "wide";
-const DEFAULT_LAYOUT_WHEN_WIDE = "vertical";
+import {
+  DEFAULT_SETTINGS,
+  SETTINGS_KEYS,
+  loadSettings,
+  normalizeSettings,
+} from "./settings.js";
+
 const CHECK_ALARM = "layout-width-check";
 const CHECK_PERIOD_MINUTES = 0.5;
 
 let lastAppliedLayout = null;
 let lastMeasuredWidth = null;
 let autoLayoutEnabled = true;
+let settings = { ...DEFAULT_SETTINGS };
 
 const MENU_ITEM_ID = "toggle-auto-layout";
+const OPTIONS_MENU_ITEM_ID = "open-auto-layout-options";
 
 function menuTitle() {
   return autoLayoutEnabled
@@ -23,21 +29,13 @@ async function setAutoLayoutEnabled(enabled) {
   messenger.menus.refresh();
 }
 
-const ALLOWED_LAYOUTS = new Set(["standard", "wide", "vertical"]);
-
 function pickLayoutByWidth(width) {
   if (typeof width !== "number") {
     return null;
   }
-  const selectedLayout = width < DEFAULT_BREAKPOINT
-    ? DEFAULT_LAYOUT_WHEN_NARROW
-    : DEFAULT_LAYOUT_WHEN_WIDE;
-
-  if (!ALLOWED_LAYOUTS.has(selectedLayout)) {
-    return "standard";
-  }
-
-  return selectedLayout;
+  return width < settings.breakpoint
+    ? settings.layoutWhenNarrow
+    : settings.layoutWhenWide;
 }
 
 async function getTargetWindowState() {
@@ -119,12 +117,18 @@ function registerMenu() {
     title: menuTitle(),
     contexts: ["tools_menu"],
   });
+  messenger.menus.create({
+    id: OPTIONS_MENU_ITEM_ID,
+    title: "Auto Layout Switcher: Settings…",
+    contexts: ["tools_menu"],
+  });
 
   messenger.menus.onClicked.addListener((info) => {
-    if (info.menuItemId !== MENU_ITEM_ID) {
-      return;
+    if (info.menuItemId === MENU_ITEM_ID) {
+      void setAutoLayoutEnabled(!autoLayoutEnabled);
+    } else if (info.menuItemId === OPTIONS_MENU_ITEM_ID) {
+      void messenger.runtime.openOptionsPage();
     }
-    void setAutoLayoutEnabled(!autoLayoutEnabled);
   });
 }
 
@@ -133,6 +137,7 @@ async function initialize() {
   if (typeof stored.autoLayoutEnabled === "boolean") {
     autoLayoutEnabled = stored.autoLayoutEnabled;
   }
+  settings = await loadSettings();
   registerMenu();
   schedulePeriodicCheck();
   await applyLayoutIfNeeded("startup");
@@ -154,6 +159,26 @@ messenger.alarms.onAlarm.addListener((alarm) => {
     return;
   }
   void applyLayoutIfNeeded("periodic-check");
+});
+
+messenger.storage.onChanged.addListener((changes, areaName) => {
+  if (areaName !== "local") {
+    return;
+  }
+  if (!SETTINGS_KEYS.some((key) => key in changes)) {
+    return;
+  }
+  const updated = { ...settings };
+  for (const key of SETTINGS_KEYS) {
+    if (key in changes) {
+      updated[key] = changes[key].newValue;
+    }
+  }
+  settings = normalizeSettings(updated);
+  // Force a re-apply so the new settings take effect right away.
+  lastAppliedLayout = null;
+  lastMeasuredWidth = null;
+  void applyLayoutIfNeeded("settings-changed");
 });
 
 void initialize();

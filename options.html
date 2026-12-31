@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Auto Layout Switcher options</title>
+  <style>
+    body { font: message-box; padding: 1em; max-width: 32em; }
+    label { display: block; margin: 0.75em 0 0.25em; }
+    input, select { width: 12em; }
+    #status { margin-top: 1em; min-height: 1.2em; }
+    #status.error { color: #c00; }
+  </style>
+</head>
+<body>
+  <form id="options">
+    <label for="breakpoint">Breakpoint width (px)</label>
+    <input id="breakpoint" type="number" min="200" max="10000" step="1" required>
+
+    <label for="layoutWhenNarrow">Layout below breakpoint</label>
+    <select id="layoutWhenNarrow">
+      <option value="standard">Classic (standard)</option>
+      <option value="wide">Wide</option>
+      <option value="vertical">Vertical</option>
+    </select>
+
+    <label for="layoutWhenWide">Layout at or above breakpoint</label>
+    <select id="layoutWhenWide">
+      <option value="standard">Classic (standard)</option>
+      <option value="wide">Wide</option>
+      <option value="vertical">Vertical</option>
+    </select>
+
+    <p>
+      <button type="submit">Save</button>
+      <button type="button" id="reset">Restore defaults</button>
+    </p>
+    <div id="status" role="status"></div>
+  </form>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
