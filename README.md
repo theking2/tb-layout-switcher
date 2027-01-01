@@ -46,9 +46,24 @@ The poll interval is still set in code via `CHECK_PERIOD_MINUTES` in
 
 ## Build
 
-Run `./build.sh` to create `dist/auto-layout-switcher-<version>.xpi`, ready to
-upload to [addons.thunderbird.net](https://addons.thunderbird.net) or install
-via **Add-ons Manager → Install Add-on From File…**.
+- `./build.sh` creates `dist/auto-layout-switcher-<version>.xpi` for
+  self-hosted installs. Its manifest keeps `update_url`, so installed copies
+  update themselves from [`updates.json`](updates.json).
+- `./build.sh --atn` creates `dist/auto-layout-switcher-<version>-atn.xpi`
+  without `update_url`, for uploading to
+  [addons.thunderbird.net](https://addons.thunderbird.net), which handles
+  updates itself and does not accept add-ons that set their own.
+
+## Release
+
+1. Bump `version` in `manifest.json` and add a `CHANGELOG.md` entry.
+2. Run `./release.sh`. It builds the `.xpi` and adds the version, download
+   link and SHA-256 hash to `updates.json`.
+3. Create the GitHub release with that exact file:
+   `gh release create v<version> dist/auto-layout-switcher-<version>.xpi`.
+   Rebuilding changes the hash, so upload the file `release.sh` built.
+4. Commit and push `updates.json` to `main`. Installed copies update on their
+   next check.
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.
 

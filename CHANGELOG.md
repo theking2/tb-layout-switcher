@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.1
+
+### Added
+- Automatic updates for copies installed from a GitHub `.xpi`: the manifest
+  now sets `update_url`, pointing to `updates.json` in this repository.
+  Install 0.2.1 once by hand; later versions arrive without user interaction.
+- `release.sh` builds the `.xpi` and records it in `updates.json`.
+- `build.sh --atn` builds a package without `update_url` for
+  addons.thunderbird.net.
+
 ## 0.2.0
 
 ### Added

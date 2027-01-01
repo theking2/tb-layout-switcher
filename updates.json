@@ -1,0 +1,19 @@
+{
+  "addons": {
+    "auto-layout-switcher@go321.eu": {
+      "updates": [
+        {
+          "version": "0.2.1",
+          "update_link": "https://github.com/theking2/tb-layout-switcher/releases/download/v0.2.1/auto-layout-switcher-0.2.1.xpi",
+          "update_hash": "sha256:0c2f8c6270de35e0d5096c7118058216c9701b739a5b070af6f814f0dff715f7",
+          "update_info_url": "https://github.com/theking2/tb-layout-switcher/releases/tag/v0.2.1",
+          "applications": {
+            "gecko": {
+              "strict_min_version": "128.0"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
