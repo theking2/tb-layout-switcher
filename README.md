@@ -65,6 +65,19 @@ The poll interval is still set in code via `CHECK_PERIOD_MINUTES` in
 4. Commit and push `updates.json` to `main`. Installed copies update on their
    next check.
 
+Publishing the GitHub release also starts the
+[`atn-publish`](.github/workflows/atn-publish.yml) workflow. It builds
+`./build.sh --atn`, checks that the tag matches the manifest version, and
+uploads the package to addons.thunderbird.net as a new listed version, using
+[`atn-upload.py`](atn-upload.py). ATN then reviews it before it goes live. You
+can also run the workflow by hand from the Actions tab.
+
+The workflow needs two repository secrets, created from the
+[ATN API key page](https://addons.thunderbird.net/developers/addon/api/key/):
+`ATN_API_KEY` (the JWT issuer) and `ATN_API_SECRET`. To upload from a shell
+instead:
+`ATN_API_KEY=… ATN_API_SECRET=… ./atn-upload.py dist/auto-layout-switcher-<version>-atn.xpi`.
+
 See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## Repo
