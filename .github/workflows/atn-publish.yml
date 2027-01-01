@@ -1,0 +1,57 @@
+name: Publish to addons.thunderbird.net
+
+# Uploads the version in manifest.json to ATN as a new listed version.
+# Runs when a GitHub release is published, or by hand from the Actions tab.
+#
+# Needs two repository secrets, from
+# https://addons.thunderbird.net/developers/addon/api/key/
+#   ATN_API_KEY     the JWT issuer, e.g. user:12345:67
+#   ATN_API_SECRET  the JWT secret
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atn-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.release.tag_name || github.ref }}
+
+      - name: Check version matches the release tag
+        if: github.event_name == 'release'
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("manifest.json"))["version"])')
+          if [[ "$TAG" != "v$version" ]]; then
+            echo "::error::Release tag $TAG does not match manifest version v$version"
+            exit 1
+          fi
+
+      - name: Build ATN package
+        run: ./build.sh --atn
+
+      - name: Upload to ATN
+        env:
+          ATN_API_KEY: ${{ secrets.ATN_API_KEY }}
+          ATN_API_SECRET: ${{ secrets.ATN_API_SECRET }}
+        run: |
+          version=$(python3 -c 'import json; print(json.load(open("manifest.json"))["version"])')
+          python3 atn-upload.py "dist/auto-layout-switcher-${version}-atn.xpi"
+
+      - name: Keep the uploaded package
+        uses: actions/upload-artifact@v4
+        with:
+          name: atn-xpi
+          path: dist/*-atn.xpi
